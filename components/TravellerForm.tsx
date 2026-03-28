@@ -1,29 +1,31 @@
-import React, { useState } from "react";
-import { TripSummary } from "./TripSummary";
 import { useTravellerFormStore } from "@/store/useTravellerFormStore";
-import { TripDetails, TravellerFormData } from "@/types/booking";
+import { TravellerFormData, TripDetails } from "@/types/booking";
+import React from "react";
 import { Button } from "./Button";
 import { FormField } from "./FormField";
-import { Textarea } from "./TextArea";
 import { Input } from "./Input";
+import { Textarea } from "./TextArea";
+import { TripSummary } from "./TripSummary";
 
 interface TravellerFormProps {
   trip: TripDetails;
 }
 
 export function TravellerForm({ trip }: TravellerFormProps) {
-  const { completeStep } = useTravellerFormStore();
+  const { completeStep, travellerFormValues, setTravellerFormValues } =
+    useTravellerFormStore();
 
-  const [values, setValues] = useState<Partial<TravellerFormData>>({
+  const values: Partial<TravellerFormData> = {
     numberOfTravellers: trip.defaultTravellers,
-  });
+    ...travellerFormValues,
+  };
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
     const { name, value, type } = e.target;
     const parsed = type === "number" && value !== "" ? Number(value) : value;
-    setValues((prev) => ({ ...prev, [name]: parsed }));
+    setTravellerFormValues({ [name]: parsed });
   }
 
   function handleSubmit(e: React.FormEvent) {
