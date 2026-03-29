@@ -1,3 +1,6 @@
+import { travellerFormSchema } from "@/lib/validation";
+import z from "zod";
+
 export interface TripDetails {
   tripName: string;
   departureDate: string;
@@ -5,11 +8,4 @@ export interface TripDetails {
   defaultTravellers: number;
 }
 
-export interface TravellerFormData {
-  firstName: string;
-  lastName: string;
-  email: string;
-  numberOfTravellers: number;
-  phone?: string;
-  specialRequests?: string;
-}
+export type TravellerFormData = z.infer<typeof travellerFormSchema>;
