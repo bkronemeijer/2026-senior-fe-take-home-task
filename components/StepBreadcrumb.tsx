@@ -1,5 +1,5 @@
+import { useEffect, useState } from "react";
 import { StepId, useTravellerFormStore } from "@/store/useTravellerFormStore";
-import React from "react";
 
 const STEPS: { id: StepId; label: string }[] = [
   { id: 1, label: "Trip selection" },
@@ -8,16 +8,26 @@ const STEPS: { id: StepId; label: string }[] = [
 ];
 
 export function StepBreadcrumb() {
+  const [hasMounted, setHasMounted] = useState(false);
   const { currentStep, completedSteps, goToStep, isStepAccessible } =
     useTravellerFormStore();
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   return (
     <nav aria-label="Booking progress">
       <ol className="flex items-center gap-0">
         {STEPS.map((step, index) => {
-          const isActive = step.id === currentStep;
-          const isCompleted = completedSteps.includes(step.id);
-          const isAccessible = isStepAccessible(step.id);
+          // Render default state until the component has mounted to avoid hydration mismatches
+          const isActive = hasMounted ? step.id === currentStep : step.id === 1;
+          const isCompleted = hasMounted
+            ? completedSteps.includes(step.id)
+            : false;
+          const isAccessible = hasMounted
+            ? isStepAccessible(step.id)
+            : step.id === 1;
           const isLast = index === STEPS.length - 1;
 
           return (
