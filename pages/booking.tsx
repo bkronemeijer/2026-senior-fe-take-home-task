@@ -60,6 +60,7 @@ const BookingPage: NextPage<BookingPageProps> = ({ trip }) => {
 export const getServerSideProps: GetServerSideProps<BookingPageProps> = async (
   context,
 ) => {
+  // hardcoded fallback (See NOTES.md)
   const tripId = (context.query.tripId as string) ?? "ki-002";
 
   try {
