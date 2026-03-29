@@ -17,11 +17,9 @@ export function TripSummary({ trip }: TripSummaryProps) {
       <p className="text-sm text-stone-500">
         {trip.destination} · Departing {trip.departureDate}
       </p>
-      {trip.formIntroMessage && (
-        <p className="mt-3 text-sm text-stone-600 border-t border-emerald-100 pt-3">
-          {trip.formIntroMessage}
-        </p>
-      )}
+      <p className="mt-3 text-sm text-stone-600 border-t border-emerald-100 pt-3">
+        Almost there! We just need a few details to confirm your booking.
+      </p>
     </div>
   );
 }

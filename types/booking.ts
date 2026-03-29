@@ -3,7 +3,6 @@ export interface TripDetails {
   departureDate: string;
   destination: string;
   defaultTravellers: number;
-  formIntroMessage: string;
 }
 
 export interface TravellerFormData {

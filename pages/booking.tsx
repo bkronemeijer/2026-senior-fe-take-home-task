@@ -6,6 +6,7 @@ import { useTravellerFormStore } from "@/store/useTravellerFormStore";
 import { TripDetails } from "@/types/booking";
 import type { GetServerSideProps, NextPage } from "next";
 import Head from "next/head";
+import { fetchTripById } from "@/lib/api";
 
 interface BookingPageProps {
   trip: TripDetails;
@@ -56,21 +57,28 @@ const BookingPage: NextPage<BookingPageProps> = ({ trip }) => {
   );
 };
 
-export const getServerSideProps: GetServerSideProps<
-  BookingPageProps
-> = async () => {
-  // Mocked server-side data — in production this would be a real API call
-  // using a trip ID from the query string, e.g. context.query.tripId
-  const trip: TripDetails = {
-    tripName: "Kiribati Explorer",
-    destination: "Banana, Kiribati",
-    departureDate: "12 Aug 2035",
-    defaultTravellers: 2,
-    formIntroMessage:
-      "Almost there! We just need a few details to confirm your booking.",
-  };
+export const getServerSideProps: GetServerSideProps<BookingPageProps> = async (
+  context,
+) => {
+  const tripId = (context.query.tripId as string) ?? "ki-002";
 
-  return { props: { trip } };
+  try {
+    const trip = await fetchTripById(tripId);
+
+    if (!trip) {
+      return { notFound: true };
+    }
+
+    return { props: { trip } };
+  } catch (error) {
+    console.error("Failed to fetch trip:", error);
+
+    return {
+      redirect: {
+        destination: "/error",
+        permanent: false,
+      },
+    };
+  }
 };
-
 export default BookingPage;
